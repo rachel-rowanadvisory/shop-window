@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop window</title>
+<!-- Shop window. One piece in a lit window, changed every Monday. Rowan Studio, December 2026. Put your own piece in piece.html. -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@1,2&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0b0a12;color:#EFE9DC;font-family:Zodiak,Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+/* the street at night: a dark shopfront, one lit window */
+#front{position:fixed;inset:0 0 17vh 0;background:linear-gradient(#17101a,#2B1B2E 70%,#231624)}
+#sign{position:absolute;left:0;right:0;top:0;height:13vh;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:7.4vh;letter-spacing:.34em;padding-left:.34em;color:#F4B142;text-shadow:0 2px 0 #7d5510,0 0 30px rgba(244,177,66,.25);border-bottom:4px solid #150d17}
+#line{position:absolute;left:0;right:0;top:13.6vh;text-align:center;font-weight:800;font-size:clamp(15px,2.6vh,26px);color:#EFE9DC}
+#win{position:absolute;left:9vw;right:9vw;top:19.5vh;bottom:0;background:#EFE9DC;border:10px solid #120b14;border-bottom-width:22px;overflow:hidden;
+  box-shadow:0 0 120px 20px rgba(239,233,220,.22),0 0 0 2px #3a2a3d}
+#win iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 47%,transparent 54%);background-size:300% 100%;animation:pass 11s linear infinite}
+@keyframes pass{from{background-position:130% 0}to{background-position:-60% 0}}
+#gilt{position:absolute;left:0;right:0;top:5.2vh;text-align:center;font-style:italic;font-weight:400;font-size:clamp(17px,3.4vh,34px);color:#F4B142;z-index:2}
+#path{position:fixed;left:0;right:0;bottom:0;height:17vh;background:linear-gradient(#141018,#0b0a12);overflow:hidden}
+#path::before{content:"";position:absolute;left:9vw;right:9vw;top:0;height:100%;background:linear-gradient(rgba(239,233,220,.3),transparent 80%);filter:blur(14px);transform:skewX(-8deg)}
+@media (prefers-reduced-motion:reduce){#glass{animation:none}}
+</style>
+</head>
+<body>
+<div id="front">
+  <div id="sign">SHOP WINDOW</div>
+  <div id="line">One piece in the window. Changed every Monday.</div>
+  <div id="win">
+    <iframe src="piece.html" title="In the window this week: Cut it down"></iframe>
+    <div id="glass"></div>
+  </div>
+</div>
+<div id="path"><div id="gilt"></div></div>
+<script>
+// the real calendar: the window changes on Monday
+const d=new Date().getDay(),n=(8-d)%7||7;
+document.getElementById('gilt').textContent='This week: Cut it down. '+(n===1?'Changes tomorrow.':'Changes in '+n+' days.');
+</script>
+</body>
+</html>

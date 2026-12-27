@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut it down</title>
+<!-- Cut it down. A room strikes words out of a text until only the idea is left. Rowan Studio, December 2026. Put your own text in TEXT. -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@1,2&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#FCFBF8;color:#1C1A17;font-family:Zodiak,Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1{position:fixed;left:22px;top:14px;font-size:20px;font-weight:800;z-index:5}
+#n{position:fixed;right:22px;top:14px;font-size:20px;font-weight:800;z-index:5;font-variant-numeric:tabular-nums}
+#box{position:fixed;inset:64px 4vw 4vh}
+#p{font-weight:800;line-height:.98;letter-spacing:-.03em;transition:font-size .5s cubic-bezier(.7,0,.2,1)}
+#p span{cursor:pointer;display:inline-block;margin-right:.24em;transition:color .15s}
+#p span:hover{color:#D3452B;text-decoration:line-through}
+#p span.x{position:absolute;pointer-events:none;color:#D3452B;text-decoration:line-through;animation:fall .8s cubic-bezier(.5,0,1,.6) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(24deg);opacity:.2}}
+</style>
+</head>
+<body>
+<h1>Cut it down</h1>
+<div id="n" aria-live="polite"></div>
+<div id="box"><p id="p"></p></div>
+<script>
+// a stand-in paragraph. Replace it with the text your room wants to cut
+const TEXT="Welcome to our innovative platform, where we leverage cutting-edge solutions to empower organisations of all sizes to unlock their full potential. In today's fast-paced world it is more important than ever to ensure that your people have the tools they need, which is why we have carefully designed a comprehensive suite of offerings so that together we can make things that truly matter.";
+const p=document.getElementById('p'),box=document.getElementById('box'),n=document.getElementById('n');
+TEXT.split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;p.appendChild(s)});
+function fit(){let lo=10,hi=600;const tr=p.style.transition;p.style.transition='none';
+  for(let i=0;i<12;i++){const m=(lo+hi)/2;p.style.fontSize=m+'px';(p.scrollHeight>box.clientHeight||p.scrollWidth>box.clientWidth)?hi=m:lo=m}
+  p.style.fontSize=lo+'px';p.style.transition=tr;const k=p.querySelectorAll('span:not(.x)').length;n.textContent=k+(k===1?' word':' words')}
+p.addEventListener('click',e=>{const s=e.target;if(s.tagName!=='SPAN'||s.classList.contains('x'))return;
+  const r=s.getBoundingClientRect(),g=s.cloneNode(true);g.className='x';g.style.cssText='left:'+r.left+'px;top:'+r.top+'px;font:inherit;position:fixed;font-size:'+getComputedStyle(p).fontSize+';font-weight:800;letter-spacing:-.03em';
+  document.body.appendChild(g);setTimeout(()=>g.remove(),800);s.remove();fit()});
+document.fonts.ready.then(fit);addEventListener('resize',fit);
+</script>
+</body>
+</html>
